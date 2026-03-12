@@ -6,4 +6,12 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Include="ejmplo.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Venta.cs" />
+  </ItemGroup>
+
 </Project>

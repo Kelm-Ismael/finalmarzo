@@ -1,0 +1,177 @@
+﻿
+namespace Entidades
+{
+    internal class ejmplo
+    {
+
+class Empleado
+    {
+        public string Nombre { get; set; }
+        public double SueldoBasico { get; set; }
+
+        public Empleado(string nombre, double sueldo)
+        {
+            if (nombre.Length < 3)
+                throw new Exception("El nombre debe tener al menos 3 caracteres");
+
+            Nombre = nombre;
+            SueldoBasico = sueldo;
+        }
+
+        public virtual double CalcularComision()
+        {
+            return 0;
+        }
+    }
+
+    class Vendedor : Empleado
+    {
+        public List<Venta> Ventas = new List<Venta>();
+
+        public Vendedor(string nombre, double sueldo) : base(nombre, sueldo) { }
+
+        public void AgregarVenta(Venta v)
+        {
+            Ventas.Add(v);
+        }
+
+        public override double CalcularComision()
+        {
+            double total = 0;
+
+            foreach (var v in Ventas)
+                total += v.Monto * 0.05;
+
+            return total;
+        }
+    }
+
+    class Gerente : Empleado
+    {
+        public List<Vendedor> Vendedores = new List<Vendedor>();
+
+        public Gerente(string nombre, double sueldo) : base(nombre, sueldo) { }
+
+        public void AgregarVendedor(Vendedor v)
+        {
+            Vendedores.Add(v);
+        }
+
+        public override double CalcularComision()
+        {
+            double total = 0;
+
+            foreach (var v in Vendedores)
+                total += v.CalcularComision() * 0.1;
+
+            return total;
+        }
+    }
+
+    class Venta
+    {
+        public DateTime FechaInicio { get; set; }
+        public DateTime FechaFin { get; set; }
+        public double Monto { get; set; }
+
+        public Venta(DateTime inicio, DateTime fin, double monto)
+        {
+            if (inicio >= fin)
+                throw new Exception("La fecha inicial debe ser menor a la fecha final");
+
+            FechaInicio = inicio;
+            FechaFin = fin;
+            Monto = monto;
+        }
+    }
+
+    class Comercio
+    {
+        public List<Empleado> Empleados = new List<Empleado>();
+        public List<Venta> Ventas = new List<Venta>();
+
+        public void AgregarEmpleado(Empleado e)
+        {
+            Empleados.Add(e);
+        }
+
+        public void MostrarVentas()
+        {
+            Console.WriteLine("VENTAS:");
+
+            foreach (var v in Ventas)
+            {
+                Console.WriteLine($"Monto: {v.Monto} | Inicio: {v.FechaInicio} | Fin: {v.FechaFin}");
+            }
+        }
+
+        public void MostrarEmpleados()
+        {
+            Console.WriteLine("\nEMPLEADOS:");
+
+            foreach (var e in Empleados)
+            {
+                Console.WriteLine($"{e.Nombre} - Comisión: {e.CalcularComision()}");
+            }
+        }
+    }
+
+    class Program
+    {
+        static void Main()
+        {
+            try
+            {
+                Comercio comercio = new Comercio();
+
+                // Crear vendedores
+                Vendedor v1 = new Vendedor("Juan", 1000);
+                Vendedor v2 = new Vendedor("Ana", 1000);
+                Vendedor v3 = new Vendedor("Luis", 1000);
+
+                // Crear gerente
+                Gerente g1 = new Gerente("Carlos", 2000);
+
+                g1.AgregarVendedor(v1);
+                g1.AgregarVendedor(v2);
+                g1.AgregarVendedor(v3);
+
+                comercio.AgregarEmpleado(v1);
+                comercio.AgregarEmpleado(v2);
+                comercio.AgregarEmpleado(v3);
+                comercio.AgregarEmpleado(g1);
+
+                // Crear ventas
+                Venta venta1 = new Venta(DateTime.Now, DateTime.Now.AddDays(1), 1000);
+                Venta venta2 = new Venta(DateTime.Now, DateTime.Now.AddDays(2), 2000);
+                Venta venta3 = new Venta(DateTime.Now, DateTime.Now.AddDays(3), 1500);
+                Venta venta4 = new Venta(DateTime.Now, DateTime.Now.AddDays(4), 3000);
+                Venta venta5 = new Venta(DateTime.Now, DateTime.Now.AddDays(5), 2500);
+
+                // Asignar ventas
+                v1.AgregarVenta(venta1);
+                v2.AgregarVenta(venta2);
+                v3.AgregarVenta(venta3);
+                v1.AgregarVenta(venta4);
+                v2.AgregarVenta(venta5);
+
+                comercio.Ventas.AddRange(new[] { venta1, venta2, venta3, venta4, venta5 });
+
+                // Mostrar resultados
+                comercio.MostrarVentas();
+                comercio.MostrarEmpleados();
+
+                // Caso de excepción
+                Console.WriteLine("\nPrueba de excepción:");
+
+                Vendedor error = new Vendedor("Jo", 1000); // nombre corto
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Error: " + ex.Message);
+            }
+        }
+    }
+}
+}
