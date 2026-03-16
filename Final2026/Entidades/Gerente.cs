@@ -58,11 +58,14 @@ namespace Entidades
 
         }
 
+        //public override string ToString()
+        //{
+        //    return $"Nombre: {base.ToString()} | Gerente";
+        //}
         public override string ToString()
         {
-            return $"Nombre: {base.ToString()} | Gerente";
+            return $"{base.ToString()} | Gerente";
         }
-
 
     }
 }

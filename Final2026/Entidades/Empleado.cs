@@ -51,6 +51,7 @@ namespace Entidades
         public Empleado(string nombre)
         {
             Nombre = nombre;
+            Comercio.AddEmpleado(this);
         }
 
         public Empleado(string nombre, decimal sueldoBase, decimal comision) : this(nombre)
@@ -58,7 +59,7 @@ namespace Entidades
            
             SueldoBase = sueldoBase;
             porcentajeComision = comision;
-            Comercio.AddEmpleado(this);
+            //Comercio.AddEmpleado(this);
 
         }
 

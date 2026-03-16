@@ -51,7 +51,9 @@ namespace Entidades
             Fecha = fecha;
             Monto = monto;
             Vendedor = vendedor;
+            vendedor.AddVenta(this);
             Comercio.AddVenta(this);
+
         }
 
 

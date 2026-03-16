@@ -22,6 +22,7 @@ namespace Entidades
         {
             Gerente = gerente;
             ventas = new List<Venta>();
+            gerente.AddVendedor(this);
         }
 
         public Vendedor(string nombre, decimal sueldoBase, decimal comision)
@@ -29,6 +30,7 @@ namespace Entidades
         {
             ventas = new List<Venta>();
         }
+
 
         internal void AddVenta(Venta venta)
         {
